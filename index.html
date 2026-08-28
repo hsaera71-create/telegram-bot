@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLACK STORE</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d0d0f;color:#fff;font-family:Arial,sans-serif;padding-bottom:70px}
+button{cursor:pointer;font-family:inherit;border:none}
+input,textarea{font-family:inherit}
+
+/* HEADER */
+header{background:#141416;padding:12px 16px;border-bottom:1px solid #1f1f22;position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ff2f4b,#8c0016);display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo span.accent{color:#ff2f4b}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:#1c1c1f;border:1px solid #2b2b2f;color:#aaa;display:flex;align-items:center;justify-content:center}
+.icon-btn img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.profile-btn{overflow:hidden}
+.search-bar{display:flex;align-items:center;gap:10px;background:#18181b;border:1px solid #26262a;border-radius:12px;padding:10px 14px;margin-top:10px}
+.search-bar input{flex:1;background:none;border:none;outline:none;color:#fff;font-size:14px}
+.search-bar input::placeholder{color:#6b6b70}
+.search-bar svg{width:16px;color:#6b6b70}
+
+/* NAV */
+.categories{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.chip{padding:8px 16px;background:#18181b;border:1px solid #26262a;border-radius:20px;font-size:13px;color:#b5b5ba;white-space:nowrap}
+.chip.active{background:linear-gradient(135deg,#ff2f4b,#b3001f);color:#fff;border-color:transparent}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block}
+.section{padding:16px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.section-head h2{font-size:17px}
+.back-row{display:flex;align-items:center;gap:12px;padding:16px}
+.back-btn{width:34px;height:34px;border-radius:50%;background:#18181b;border:1px solid #26262a;display:flex;align-items:center;justify-content:center;color:#fff}
+
+/* APP LIST */
+.app-list{display:flex;flex-direction:column;gap:4px}
+.app-row{display:flex;align-items:center;gap:12px;padding:10px;background:#121214;border-radius:12px;border:1px solid #1a1a1d}
+.app-row:active{background:#1a1a1d}
+.app-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;flex-shrink:0;overflow:hidden}
+.app-icon img{width:100%;height:100%;object-fit:cover}
+.app-info{flex:1}
+.app-info h4{font-size:14px;margin-bottom:2px}
+.app-meta{font-size:11px;color:#8a8a90;display:flex;gap:6px;flex-wrap:wrap}
+.plat-tag{font-size:9px;padding:1px 6px;background:#222;border-radius:4px;color:#9a9aa0}
+.install-btn{padding:6px 16px;border-radius:16px;background:#ff2f4b;color:#fff;font-weight:700;font-size:12px;min-width:80px}
+.install-btn.installed{background:#26262a;color:#7a7a80}
+
+/* GRID */
+.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grid-item{display:flex;flex-direction:column;align-items:center;gap:4px}
+.grid-item .app-icon{width:56px;height:56px}
+.grid-item span{font-size:11px;color:#c2c2c6;text-align:center}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#141416;border-top:1px solid #232326;display:flex;justify-content:space-around;padding:8px 0 12px;z-index:200}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;color:#6b6b70;font-size:10px;background:none;border:none}
+.nav-item svg{width:20px;height:20px}
+.nav-item.active{color:#ff2f4b}
+
+/* OVERLAY */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:flex-end;z-index:500}
+.overlay.show{display:flex}
+.sheet{width:100%;max-height:85vh;overflow-y:auto;background:#141416;border-radius:20px 20px 0 0;padding:20px;border-top:1px solid #26262a}
+.sheet-handle{width:40px;height:4px;background:#333;border-radius:2px;margin:0 auto 14px}
+.sheet-top{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.sheet-top .app-icon{width:64px;height:64px;font-size:24px;border-radius:14px}
+.sheet-title h3{font-size:17px}
+.sheet-title p{font-size:12px;color:#8a8a90}
+.sheet-stats{display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #222;border-bottom:1px solid #222;margin:12px 0;flex-wrap:wrap;gap:6px}
+.stat{text-align:center}
+.stat b{display:block;font-size:13px}
+.stat span{font-size:10px;color:#8a8a90}
+.install-btn-big{width:100%;padding:14px;border-radius:12px;background:linear-gradient(135deg,#ff2f4b,#b3001f);color:#fff;font-weight:700;font-size:15px}
+.install-btn-big.installed{background:#26262a;color:#c2c2c6}
+.desc{margin-top:12px;font-size:13px;line-height:1.6;color:#c2c2c6}
+.close-btn{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:#1c1c1f;border:1px solid #2b2b2f;color:#aaa;display:flex;align-items:center;justify-content:center}
+
+/* FORMS */
+.auth-wrap{padding:40px 20px;max-width:360px;margin:0 auto}
+.auth-logo{text-align:center;margin-bottom:30px}
+.auth-logo .logo-mark{width:56px;height:56px;border-radius:16px;font-size:28px;margin:0 auto 10px}
+.auth-tabs{display:flex;background:#18181b;border:1px solid #26262a;border-radius:12px;padding:4px;margin-bottom:20px}
+.auth-tab{flex:1;padding:10px;border-radius:10px;background:none;color:#8a8a90;font-weight:600;font-size:13px}
+.auth-tab.active{background:linear-gradient(135deg,#ff2f4b,#b3001f);color:#fff}
+.auth-form{display:none;flex-direction:column;gap:12px}
+.auth-form.active{display:flex}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12px;color:#8a8a90}
+.field-input{display:flex;align-items:center;gap:10px;background:#18181b;border:1px solid #26262a;border-radius:10px;padding:10px 14px}
+.field-input input,.field-input select{flex:1;background:none;border:none;outline:none;color:#fff;font-size:14px}
+.field-input select option{background:#18181b}
+.field-error{font-size:11px;color:#ff5555;min-height:14px}
+.submit-btn{padding:14px;border-radius:12px;background:linear-gradient(135deg,#ff2f4b,#b3001f);color:#fff;font-weight:700;font-size:15px;margin-top:4px}
+.submit-btn.secondary{background:#26262a;color:#fff}
+
+/* ADMIN */
+.admin-form{padding:0 16px 20px;display:flex;flex-direction:column;gap:12px}
+.upload-box{display:flex;align-items:center;gap:12px;background:#18181b;border:1px dashed #33333a;border-radius:12px;padding:12px;cursor:pointer}
+.upload-icon-preview{width:50px;height:50px;border-radius:10px;background:#0d0d0f;border:1px solid #26262a;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;color:#4a4a50}
+.upload-icon-preview img{width:100%;height:100%;object-fit:cover}
+.upload-text{font-size:12px;color:#8a8a90}
+.upload-text b{color:#fff;display:block}
+.shots-upload-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.shot-thumb{position:relative;width:70px;height:120px;flex-shrink:0;border-radius:8px;overflow:hidden;border:1px solid #26262a}
+.shot-thumb img{width:100%;height:100%;object-fit:cover}
+.shot-thumb .rm{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px}
+.add-shot-btn{width:70px;height:120px;flex-shrink:0;border-radius:8px;border:1px dashed #33333a;background:#18181b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#6b6b70;font-size:10px}
+.add-shot-btn svg{width:20px;height:20px}
+.checks-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check-item{display:flex;align-items:center;gap:8px;background:#18181b;border:1px solid #26262a;border-radius:10px;padding:10px;font-size:12px}
+.check-item input[type=checkbox]{width:16px;height:16px;accent-color:#ff2f4b;margin-left:auto}
+.my-apps-head{display:flex;justify-content:space-between;padding:16px}
+.admin-empty{padding:0 16px}
+.file-size-bar{width:100%;height:6px;background:#1a1a1d;border-radius:4px;overflow:hidden;margin-top:4px}
+.file-size-bar .fill{height:100%;background:linear-gradient(90deg,#3ddc84,#00ff88);transition:width .3s;border-radius:4px}
+.field-success{font-size:12px;color:#3ddc84;min-height:18px}
+
+/* TOAST */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1c1c1f;border:1px solid #2f2f34;padding:10px 20px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:600;display:flex;align-items:center;gap:8px;max-width:90%}
+.toast.show{opacity:1}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.65);display:none;align-items:center;justify-content:center;z-index:700;padding:20px}
+.modal-overlay.show{display:flex}
+.modal-box{background:#18181b;border:1px solid #26262a;border-radius:16px;padding:20px;width:100%;max-width:340px}
+.modal-box h3{font-size:16px;margin-bottom:12px}
+.modal-actions{display:flex;gap:10px;margin-top:12px}
+.modal-actions button{flex:1;padding:10px;border-radius:10px;font-weight:700;font-size:13px}
+.btn-cancel{background:#26262a;color:#c2c2c6}
+.btn-confirm{background:linear-gradient(135deg,#ff2f4b,#b3001f);color:#fff}
+
+/* PROFILE */
+.profile-card{background:#18181b;border:1px solid #26262a;border-radius:16px;padding:20px;text-align:center;margin-bottom:16px}
+.avatar-box{position:relative;width:80px;height:80px;margin:0 auto 12px}
+.avatar{width:80px;height:80px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#ff2f4b,#8c0016);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;border:2px solid #2b2b2f}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar-edit{position:absolute;bottom:-2px;right:-2px;width:28px;height:28px;border-radius:50%;background:#ff2f4b;border:3px solid #141416;display:flex;align-items:center;justify-content:center;color:#fff}
+.profile-stats{display:flex;justify-content:space-around;padding-top:12px;border-top:1px solid #222;margin-top:12px}
+.stat b{display:block;font-size:14px}
+.stat span{font-size:11px;color:#8a8a90}
+
+.menu-item{display:flex;align-items:center;gap:12px;padding:12px 8px;background:none;border:none;color:#fff;width:100%;text-align:left;border-bottom:1px solid #1c1c1f;font-size:14px}
+.menu-item svg{width:18px;height:18px;color:#ff2f4b}
+.menu-item.danger svg,.menu-item.danger{color:#ff5555}
+.menu-item span.chev{margin-left:auto;color:#555}
+
+.settings-block{background:#18181b;border:1px solid #26262a;border-radius:14px;padding:14px;margin:0 16px 12px}
+.settings-block h3{font-size:14px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.settings-block h3 svg{width:16px;color:#ff2f4b}
+.phone-verified{display:flex;align-items:center;gap:6px;padding:8px;background:#12261a;border:1px solid #1e4a2e;border-radius:8px;font-size:12px;color:#3ddc84;margin-top:6px}
+.dev-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;background:rgba(255,47,75,0.12);color:#ff2f4b;padding:2px 10px;border-radius:6px;margin-bottom:8px}
+.empty-state{text-align:center;padding:40px 20px;color:#6b6b70}
+.empty-state svg{width:40px;height:40px;margin:0 auto 10px;opacity:.5}
+
+.hidden{display:none!important}
+input[type=file]{display:none}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <div class="logo"><div class="logo-mark">B</div><div>BLACK<span class="accent">STORE</span></div></div>
+    <div class="header-actions">
+      <button class="icon-btn" id="adminHeaderBtn" onclick="goTo('admin')" style="display:none;">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+      </button>
+      <button class="icon-btn profile-btn" id="headerProfileBtn" onclick="goTo('profile')"></button>
+    </div>
+  </div>
+  <div class="search-bar">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="Поиск..." oninput="filterApps(this.value)">
+  </div>
+</header>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="categories" id="categories">
+    <button class="chip active" onclick="setCategory(this,'all')">Все</button>
+    <button class="chip" onclick="setCategory(this,'games')">Игры</button>
+    <button class="chip" onclick="setCategory(this,'social')">Соцсети</button>
+    <button class="chip" onclick="setCategory(this,'tools')">Инструменты</button>
+    <button class="chip" onclick="setCategory(this,'media')">Медиа</button>
+  </div>
+  <div class="section"><div class="section-head"><h2>🔥 Топ приложений</h2></div><div class="app-list" id="appList"></div></div>
+  <div class="section"><div class="section-head"><h2>🎮 Игры</h2></div><div class="app-grid" id="appGrid"></div></div>
+</div>
+
+<!-- GAMES -->
+<div class="page" id="page-games"><div class="section"><div class="section-head"><h2>Все игры</h2></div><div class="app-list" id="gamesList"></div></div></div>
+
+<!-- CATEGORIES -->
+<div class="page" id="page-categories"><div class="section"><div class="section-head"><h2>Категории</h2></div><div class="categories" style="flex-wrap:wrap;padding:0" id="categoriesPageChips"></div></div><div class="section"><div class="app-list" id="categoriesList"></div></div></div>
+
+<!-- DOWNLOADS -->
+<div class="page" id="page-downloads"><div class="section"><div class="section-head"><h2>Мои загрузки</h2></div><div class="app-list" id="downloadsList"></div></div></div>
+
+<!-- PROFILE -->
+<div class="page" id="page-profile">
+  <div class="profile-wrap" style="padding:16px">
+    <div class="profile-card">
+      <div class="avatar-box"><div class="avatar" id="profileAvatar">U</div><button class="avatar-edit" onclick="document.getElementById('avatarFileInput').click()"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></button><input type="file" id="avatarFileInput" accept="image/*" onchange="onAvatarSelected(event)"></div>
+      <h3 id="profileName">Имя</h3>
+      <p id="profileEmail" style="font-size:12px;color:#8a8a90">email@example.com</p>
+      <div id="devBadgeWrap"></div>
+      <div class="profile-stats"><div class="stat"><b id="statInstalled">0</b><span>Установлено</span></div><div class="stat"><b>—</b><span>Отзывы</span></div></div>
+    </div>
+    <div class="menu-list" id="profileMenuList"></div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div class="page" id="page-settings">
+  <div class="back-row"><button class="back-btn" onclick="goTo('profile')"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button><h2>Настройки</h2></div>
+  <div class="settings-block"><h3><svg viewBox="0 0 24 24"><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg>Email</h3><div class="field"><label>Текущий: <span id="currentEmailLabel"></span></label><div class="field-input"><input type="email" id="newEmailInput" placeholder="Новый email"></div></div><div class="field"><div class="field-input"><input type="password" id="newEmailPassInput" placeholder="Текущий пароль"></div><div class="field-error" id="emailChangeMsg"></div></div><button class="submit-btn" onclick="changeEmail()">Сохранить</button></div>
+  <div class="settings-block"><h3><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Пароль</h3><div class="field"><div class="field-input"><input type="password" id="oldPassInput" placeholder="Текущий"></div></div><div class="field"><div class="field-input"><input type="password" id="newPassInput" placeholder="Новый"></div></div><div class="field"><div class="field-input"><input type="password" id="newPassConfirmInput" placeholder="Повторите"></div><div class="field-error" id="passChangeMsg"></div></div><button class="submit-btn" onclick="changePassword()">Сохранить</button></div>
+  <div class="settings-block"><h3><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Телефон</h3><div class="field"><div class="field-input"><input type="tel" id="phoneInput" placeholder="+998 90 123 45 67"></div><div class="field-error" id="phoneMsg"></div></div><button class="submit-btn" onclick="savePhone()">Сохранить</button><div class="phone-verified hidden" id="phoneSavedNote"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span id="phoneSavedText"></span></div></div>
+  <div class="settings-block" id="devBlock"><h3><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Разработчик</h3><div id="devBlockContent"></div></div>
+</div>
+
+<!-- ADMIN -->
+<div class="page" id="page-admin">
+  <div class="back-row"><button class="back-btn" onclick="goTo('profile')"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button><h2>Панель разработчика</h2></div>
+  <div class="admin-form">
+    <div class="field"><label>Название</label><div class="field-input"><input type="text" id="adminAppName" placeholder="SuperApp"></div></div>
+    <div class="field"><label>Описание</label><div class="field-input" style="align-items:flex-start"><textarea id="adminAppDesc" rows="3" style="flex:1;background:none;border:none;outline:none;color:#fff;font-size:14px;resize:none;font-family:inherit" placeholder="Описание..."></textarea></div></div>
+    <div class="field"><label>Категория</label><div class="field-input"><select id="adminAppCategory"><option value="games">Игры</option><option value="social">Соцсети</option><option value="tools">Инструменты</option><option value="media">Медиа</option></select></div></div>
+    <div class="field"><label>Версия</label><div class="field-input"><input type="text" id="adminAppVersion" value="1.0.0"></div></div>
+    <div class="field"><label>Размер (МБ)</label><div class="field-input"><input type="text" id="adminAppSize" placeholder="45"></div></div>
+    <div class="field"><label>Иконка</label><div class="upload-box" onclick="document.getElementById('adminIconInput').click()"><div class="upload-icon-preview" id="adminIconPreview"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div><div class="upload-text"><b>Загрузить иконку</b>PNG, JPG</div></div><input type="file" id="adminIconInput" accept="image/*" onchange="onAdminIconSelected(event)"></div>
+    <div class="field"><label>APK файл</label><div class="upload-box" onclick="document.getElementById('adminApkInput').click()"><div class="upload-icon-preview"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div><div class="upload-text"><b>Загрузить APK</b>До 200 МБ</div></div><input type="file" id="adminApkInput" accept=".apk" onchange="onAdminApkSelected(event)"><div class="field-success" id="apkFileName"></div><div class="file-size-bar"><div class="fill" style="width:0%"></div></div></div>
+    <div class="field"><label>Платформы</label><div class="checks-grid"><label class="check-item"><svg viewBox="0 0 24 24" style="width:16px;height:16px;color:#8a8a90"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="5" y1="18" x2="19" y2="18"/></svg>Android<input type="checkbox" id="platAndroid" checked></label><label class="check-item"><svg viewBox="0 0 24 24" style="width:16px;height:16px;color:#8a8a90"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="5" y1="18" x2="19" y2="18"/></svg>iOS<input type="checkbox" id="platIos"></label><label class="check-item"><svg viewBox="0 0 24 24" style="width:16px;height:16px;color:#8a8a90"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Windows<input type="checkbox" id="platWindows"></label><label class="check-item"><svg viewBox="0 0 24 24" style="width:16px;height:16px;color:#8a8a90"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>macOS<input type="checkbox" id="platMac"></label></div></div>
+    <div class="field"><label>Скриншоты</label><div class="shots-upload-row" id="shotsUploadRow"><button class="add-shot-btn" onclick="document.getElementById('adminShotsInput').click()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Добавить</span></button></div><input type="file" id="adminShotsInput" accept="image/*" multiple onchange="onAdminShotsSelected(event)"></div>
+    <div class="field-error" id="adminFormMsg"></div>
+    <button class="submit-btn" onclick="publishApp()">📤 Опубликовать</button>
+  </div>
+  <div class="my-apps-head"><h2>Мои приложения</h2></div>
+  <div class="app-list admin-empty" id="myAppsList"></div>
+</div>
+
+<!-- AUTH -->
+<div class="page" id="page-auth">
+  <div class="auth-wrap">
+    <div class="auth-logo"><div class="logo-mark">B</div><h2>BLACK<span style="color:#ff2f4b">STORE</span></h2></div>
+    <div class="auth-tabs"><button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Вход</button><button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Регистрация</button></div>
+    <form class="auth-form active" id="loginForm" onsubmit="return handleLogin(event)">
+      <div class="field"><label>Email</label><div class="field-input"><svg viewBox="0 0 24 24" style="width:16px;color:#6b6b70"><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg><input type="email" id="loginEmail" placeholder="email@example.com" required></div></div>
+      <div class="field"><label>Пароль</label><div class="field-input"><svg viewBox="0 0 24 24" style="width:16px;color:#6b6b70"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input type="password" id="loginPassword" placeholder="••••••••" required></div><div class="field-error" id="loginError"></div></div>
+      <button type="submit" class="submit-btn">Войти</button>
+    </form>
+    <form class="auth-form" id="registerForm" onsubmit="return handleRegister(event)">
+      <div class="field"><label>Имя</label><div class="field-input"><svg viewBox="0 0 24 24" style="width:16px;color:#6b6b70"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg><input type="text" id="regName" placeholder="Ваше имя" required></div></div>
+      <div class="field"><label>Email</label><div class="field-input"><svg viewBox="0 0 24 24" style="width:16px;color:#6b6b70"><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg><input type="email" id="regEmail" placeholder="email@example.com" required></div></div>
+      <div class="field"><label>Пароль</label><div class="field-input"><svg viewBox="0 0 24 24" style="width:16px;color:#6b6b70"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input type="password" id="regPassword" placeholder="Минимум 6 символов" required></div><div class="field-error" id="regError"></div></div>
+      <button type="submit" class="submit-btn">Создать аккаунт</button>
+    </form>
+  </div>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="if(event.target===this) closeSheet()">
+  <div class="sheet">
+    <button class="close-btn" onclick="closeSheet()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="sheet-handle"></div>
+    <div class="sheet-top"><div class="app-icon" id="sheetIcon">A</div><div class="sheet-title"><h3 id="sheetName">Название</h3><p id="sheetDev">Разработчик</p></div></div>
+    <div class="sheet-stats"><div class="stat"><b id="sheetRating">4.7★</b><span>Рейтинг</span></div><div class="stat"><b id="sheetSize">45 МБ</b><span>Размер</span></div><div class="stat"><b id="sheetDownloads">10K+</b><span>Загрузок</span></div><div class="stat"><b id="sheetPlatforms">Android</b><span>Платформы</span></div></div>
+    <button class="install-btn-big" id="sheetInstallBtn" onclick="installFromSheet()">📥 Скачать APK</button>
+    <div class="desc" id="sheetDesc">Описание...</div>
+    <div style="margin-top:12px;display:flex;gap:8px;overflow-x:auto" id="sheetShots"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="editNameOverlay"><div class="modal-box"><h3>Изменить имя</h3><div class="field"><div class="field-input"><svg viewBox="0 0 24 24" style="width:16px;color:#6b6b70"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg><input type="text" id="editNameInput" placeholder="Новое имя"></div></div><div class="modal-actions"><button class="btn-cancel" onclick="closeEditNameModal()">Отмена</button><button class="btn-confirm" onclick="saveNewName()">Сохранить</button></div></div></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" style="width:14px;color:#3ddc84"><path d="M20 6L9 17l-5-5"/></svg><span id="toastText">Готово</span></div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="nav-item active" data-nav="home" onclick="goTo('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7"/><path d="M9 22V12h6v10"/><path d="M5 10v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10"/></svg>Главная</button>
+  <button class="nav-item" data-nav="games" onclick="goTo('games')"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="7" y1="12" x2="11" y2="12"/><line x1="9" y1="10" x2="9" y2="14"/><circle cx="16" cy="10.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg>Игры</button>
+  <button class="nav-item" data-nav="categories" onclick="goTo('categories')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Категории</button>
+  <button class="nav-item" data-nav="downloads" onclick="goTo('downloads')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Загрузки</button>
+  <button class="nav-item" data-nav="profile" onclick="goTo('profile')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>Профиль</button>
+</div>
+
+<script>
+// ===================== КОНФИГ =====================
+const BOT_TOKEN = '8796338391:AAGfr9Y0puhPlFqqs5fTmSwhqmxfsA6Nu9g';
+const ADMIN_ID = '7741984130';
+const MAX_APK_SIZE_MB = 200;
+const MAX_APK_SIZE_BYTES = MAX_APK_SIZE_MB * 1024 * 1024;
+
+// ===================== TELEGRAM =====================
+async function sendToTelegram(msg) {
+  try {
+    await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({chat_id:ADMIN_ID, text:msg, parse_mode:'HTML'})
+    });
+  } catch(e){ console.error(e); }
+}
+
+// ===================== IndexedDB =====================
+const DB_NAME = 'BlackStoreDB';
+const STORE_NAME = 'apkFiles';
+let db = null;
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    if(db){ resolve(db); return; }
+    const req = indexedDB.open(DB_NAME, 2);
+    req.onupgradeneeded = (e) => {
+      const d = e.target.result;
+      if(!d.objectStoreNames.contains(STORE_NAME)){
+        d.createObjectStore(STORE_NAME, {keyPath:'id'});
+      }
+    };
+    req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+    req.onerror = (e) => reject(e.target.error);
+  });
+}
+
+async function saveApk(id, data){
+  const d = await openDB();
+  const tx = d.transaction(STORE_NAME,'readwrite');
+  const store = tx.objectStore(STORE_NAME);
+  return new Promise((resolve, reject) => {
+    const req = store.put({id, data});
+    req.onsuccess = () => resolve();
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function getApk(id){
+  const d = await openDB();
+  const tx = d.transaction(STORE_NAME,'readonly');
+  const store = tx.objectStore(STORE_NAME);
+  return new Promise((resolve, reject) => {
+    const req = store.get(id);
+    req.onsuccess = () => resolve(req.result ? req.result.data : null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function deleteApk(id){
+  const d = await openDB();
+  const tx = d.transaction(STORE_NAME,'readwrite');
+  const store = tx.objectStore(STORE_NAME);
+  return new Promise((resolve, reject) => {
+    const req = store.delete(id);
+    req.onsuccess = () => resolve();
+    req.onerror = () => reject(req.error);
+  });
+}
+
+// ===================== ДАННЫЕ =====================
+let apps = [
+  {id:1,name:"Black Browser",dev:"Black Studio",icon:"B",color:"#ff2f4b",rating:"4.8",size:"32 МБ",downloads:"50K+",cat:"tools",installed:false,desc:"Быстрый браузер с VPN",platforms:["Android"],screenshots:[],custom:false,hasApk:false,version:"1.0.0"},
+  {id:2,name:"Cyber Fight",dev:"GameDev",icon:"C",color:"#7a2fff",rating:"4.5",size:"120 МБ",downloads:"1M+",cat:"games",installed:false,desc:"Кибер-бои",platforms:["Android","iOS"],screenshots:[],custom:false,hasApk:false,version:"2.3.1"},
+  {id:3,name:"Chat Now",dev:"SocialTech",icon:"C",color:"#2f9eff",rating:"4.9",size:"18 МБ",downloads:"200K+",cat:"social",installed:false,desc:"Мессенджер",platforms:["Android"],screenshots:[],custom:false,hasApk:false,version:"3.0.5"}
+];
+
+const catNames = {all:"Все",games:"Игры",social:"Соцсети",tools:"Инструменты",media:"Медиа"};
+const plColors = ["#ff2f4b","#7a2fff","#2f9eff","#ff9d2f","#2fff8f","#ff2fbb"];
+
+let currentCategory = 'all';
+let currentUser = null;
+let newAppIcon = null;
+let newAppShots = [];
+let newApkData = null;
+let newApkName = '';
+
+// ===================== ХРАНИЛИЩЕ =====================
+function getUsers(){ return JSON.parse(localStorage.getItem('bs_users') || '[]'); }
+function saveUsers(u){ localStorage.setItem('bs_users', JSON.stringify(u)); }
+function getSession(){ return JSON.parse(localStorage.getItem('bs_session') || 'null'); }
+function saveSession(e){ localStorage.setItem('bs_session', JSON.stringify(e)); }
+function clearSession(){ localStorage.removeItem('bs_session'); }
+function getCustomApps(){ return JSON.parse(localStorage.getItem('bs_custom_apps') || '[]'); }
+function saveCustomApps(list){ localStorage.setItem('bs_custom_apps', JSON.stringify(list)); }
+
+function persistUser(){
+  const users = getUsers();
+  const idx = users.findIndex(u => u.email === currentUser.email);
+  if(idx > -1){ users[idx] = currentUser; saveUsers(users); }
+}
+
+// ===================== НАВИГАЦИЯ =====================
+function goTo(name){
+  if((name==='profile'||name==='downloads'||name==='settings') && !currentUser) name = 'auth';
+  if(name==='admin' && (!currentUser || !currentUser.isDeveloper)) name = currentUser ? 'settings' : 'auth';
+  
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navBtn = document.querySelector(`.nav-item[data-nav="${name}"]`);
+  if(navBtn) navBtn.classList.add('active');
+  
+  if(name==='games') renderGames();
+  if(name==='categories') renderCategories();
+  if(name==='downloads') renderDownloads();
+  if(name==='profile') renderProfile();
+  if(name==='settings') renderSettings();
+  if(name==='admin') renderAdmin();
+  window.scrollTo(0,0);
+}
+
+// ===================== РЕНДЕР =====================
+function iconEl(a){
+  if(a.iconImg) return `<div class="app-icon"><img src="${a.iconImg}"></div>`;
+  return `<div class="app-icon" style="background:linear-gradient(135deg,${a.color},#000)">${a.icon}</div>`;
+}
+
+function appRow(a){
+  return `
+    <div class="app-row" onclick="openSheet(${a.id})">
+      ${iconEl(a)}
+      <div class="app-info">
+        <h4>${a.name}</h4>
+        <div class="app-meta">⭐ ${a.rating} • ${a.size} ${(a.platforms||[]).slice(0,2).map(p=>`<span class="plat-tag">${p}</span>`).join('')}</div>
+      </div>
+      <button class="install-btn ${a.installed?'installed':''}" onclick="event.stopPropagation(); quickInstall(${a.id}, this)">${a.installed?'✅ Открыть':'📥 Скачать'}</button>
+    </div>`;
+}
+
+function myAppRow(a){
+  return `
+    <div class="app-row" onclick="openSheet(${a.id})">
+      ${iconEl(a)}
+      <div class="app-info">
+        <h4>${a.name}</h4>
+        <div class="app-meta"><span>${catNames[a.cat]}</span> ${(a.platforms||[]).slice(0,2).map(p=>`<span class="plat-tag">${p}</span>`).join('')}</div>
+      </div>
+      <button class="install-btn" style="background:#ff5555;min-width:40px" onclick="event.stopPropagation(); deleteMyApp(${a.id})">🗑️</button>
+    </div>`;
+}
+
+function renderList(){
+  const filtered = apps.filter(a => currentCategory==='all' || a.cat===currentCategory);
+  document.getElementById('appList').innerHTML = filtered.length ? filtered.map(appRow).join('') : '<div class="empty-state"><p>Ничего не найдено</p></div>';
+}
+
+function renderGrid(){
+  const games = apps.filter(a => a.cat==='games');
+  document.getElementById('appGrid').innerHTML = games.map(a => `
+    <div class="grid-item" onclick="openSheet(${a.id})">
+      ${iconEl(a)}
+      <span>${a.name}</span>
+    </div>`).join('');
+}
+
+function renderGames(){
+  document.getElementById('gamesList').innerHTML = apps.filter(a=>a.cat==='games').map(appRow).join('');
+}
+
+function renderCategories(){
+  const chips = document.getElementById('categoriesPageChips');
+  chips.innerHTML = Object.keys(catNames).filter(c=>c!=='all').map(c =>
+    `<button class="chip ${c===currentCategory?'active':''}" onclick="setCatPage('${c}', this)">${catNames[c]}</button>`
+  ).join('');
+  renderCatList(Object.keys(catNames).filter(c=>c!=='all')[0]);
+}
+
+function setCatPage(cat, el){
+  document.querySelectorAll('#categoriesPageChips .chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderCatList(cat);
+}
+
+function renderCatList(cat){
+  const filtered = apps.filter(a=>a.cat===cat);
+  document.getElementById('categoriesList').innerHTML = filtered.length ? filtered.map(appRow).join('') : '<div class="empty-state"><p>Пусто</p></div>';
+}
+
+function renderDownloads(){
+  const installed = apps.filter(a=>a.installed);
+  document.getElementById('downloadsList').innerHTML = installed.length ? installed.map(appRow).join('') : '<div class="empty-state"><p>Нет установленных</p></div>';
+}
+
+function setCategory(el, cat){
+  document.querySelectorAll('#categories .chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  currentCategory = cat;
+  renderList();
+}
+
+function filterApps(q){
+  const query = q.toLowerCase();
+  const filtered = apps.filter(a => a.name.toLowerCase().includes(query));
+  document.getElementById('appList').innerHTML = filtered.length ? filtered.map(appRow).join('') : '<div class="empty-state"><p>Ничего не найдено</p></div>';
+}
+
+// ===================== КАРТОЧКА =====================
+let activeApp = null;
+
+async function openSheet(id){
+  const app = apps.find(a => a.id === id);
+  activeApp = app;
+  
+  if(app.hasApk){
+    try {
+      const data = await getApk(app.id);
+      if(data) app.apkData = data;
+    } catch(e){ console.error(e); }
+  }
+  
+  document.getElementById('sheetIcon').innerHTML = app.iconImg ? `<img src="${app.iconImg}">` : app.icon;
+  document.getElementById('sheetIcon').style.background = app.iconImg ? 'transparent' : `linear-gradient(135deg,${app.color},#000)`;
+  document.getElementById('sheetName').textContent = app.name;
+  document.getElementById('sheetDev').textContent = app.dev;
+  document.getElementById('sheetRating').textContent = app.rating + '★';
+  document.getElementById('sheetSize').textContent = app.size;
+  document.getElementById('sheetDownloads').textContent = app.downloads;
+  document.getElementById('sheetPlatforms').textContent = (app.platforms||[]).join(', ') || '—';
+  document.getElementById('sheetDesc').textContent = app.desc;
+  
+  const shots = document.getElementById('sheetShots');
+  if(app.screenshots && app.screenshots.length){
+    shots.innerHTML = app.screenshots.map(s => `<img src="${s}" style="height:120px;border-radius:8px;border:1px solid #26262a;flex-shrink:0">`).join('');
+  } else {
+    shots.innerHTML = '';
+  }
+  
+  const btn = document.getElementById('sheetInstallBtn');
+  btn.textContent = app.installed ? '✅ Открыть' : '📥 Скачать APK';
+  btn.classList.toggle('installed', app.installed);
+  document.getElementById('overlay').classList.add('show');
+}
+
+function closeSheet(){ document.getElementById('overlay').classList.remove('show'); }
+
+// ===================== СКАЧИВАНИЕ =====================
+function downloadApk(data, name){
+  try {
+    const blob = new Blob([data], {type:'application/vnd.android.package-archive'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = name || 'app.apk';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    showToast('📥 Скачивание началось');
+    return true;
+  } catch(e){
+    console.error(e);
+    showToast('❌ Ошибка скачивания');
+    return false;
+  }
+}
+
+async function installFromSheet(){
+  if(!activeApp) return;
+  if(activeApp.installed){ showToast('✅ Открытие: '+activeApp.name); return; }
+  
+  if(activeApp.hasApk){
+    try {
+      const data = await getApk(activeApp.id);
+      if(data){
+        downloadApk(data, activeApp.name+'.apk');
+        activeApp.installed = true;
+        document.getElementById('sheetInstallBtn').textContent = '✅ Открыть';
+        document.getElementById('sheetInstallBtn').classList.add('installed');
+        refreshAll();
+        sendToTelegram(`📥 Скачивание APK\nПользователь: ${currentUser?currentUser.name:'Гость'}\nПриложение: ${activeApp.name}`);
+        return;
+      }
+    } catch(e){ console.error(e); }
+  }
+  
+  if(activeApp.apkUrl){
+    window.open(activeApp.apkUrl, '_blank');
+    showToast('📥 Открыта ссылка');
+    return;
+  }
+  showToast('❌ APK не найден');
+}
+
+async function quickInstall(id, btn){
+  const app = apps.find(a => a.id === id);
+  if(app.installed){ showToast('✅ Открытие: '+app.name); return; }
+  
+  if(app.hasApk){
+    try {
+      const data = await getApk(app.id);
+      if(data){
+        btn.textContent = '⏳ Загрузка...';
+        btn.style.opacity = '0.7';
+        setTimeout(() => {
+          downloadApk(data, app.name+'.apk');
+          app.installed = true;
+          btn.textContent = '✅ Открыть';
+          btn.classList.add('installed');
+          btn.style.opacity = '1';
+          updateInstalledCount();
+          sendToTelegram(`📥 Скачивание APK\nПриложение: ${app.name}`);
+        }, 300);
+        return;
+      }
+    } catch(e){ console.error(e); }
+  }
+  
+  if(app.apkUrl){
+    window.open(app.apkUrl, '_blank');
+    showToast('📥 Открыта ссылка');
+    app.installed = true;
+    btn.textContent = '✅ Открыть';
+    btn.classList.add('installed');
+  } else {
+    showToast('❌ APK не найден');
+  }
+}
+
+function refreshAll(){
+  renderList(); renderGrid();
+  if(document.getElementById('page-games').classList.contains('active')) renderGames();
+  if(document.getElementById('page-downloads').classList.contains('active')) renderDownloads();
+  updateInstalledCount();
+}
+
+// ===================== ТОСТ =====================
+function showToast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toastText').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ===================== АУТЕНТИФИКАЦИЯ =====================
+function switchAuthTab(tab){
+  document.getElementById('tabLogin').classList.toggle('active', tab==='login');
+  document.getElementById('tabRegister').classList.toggle('active', tab==='register');
+  document.getElementById('loginForm').classList.toggle('active', tab==='login');
+  document.getElementById('registerForm').classList.toggle('active', tab==='register');
+}
+
+async function handleRegister(e){
+  e.preventDefault();
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim().toLowerCase();
+  const password = document.getElementById('regPassword').value;
+  const err = document.getElementById('regError');
+  err.textContent = '';
+  
+  if(password.length < 6){ err.textContent = 'Пароль минимум 6 символов'; return false; }
+  const users = getUsers();
+  if(users.some(u => u.email === email)){ err.textContent = 'Email уже существует'; return false; }
+  
+  const newUser = {name, email, password, avatar:null, phone:null, isDeveloper:false, devName:null};
+  users.push(newUser);
+  saveUsers(users);
+  saveSession(email);
+  currentUser = newUser;
+  
+  await sendToTelegram(`🆕 НОВЫЙ ПОЛЬЗОВАТЕЛЬ\nИмя: ${name}\nEmail: ${email}`);
+  showToast('✅ Аккаунт создан!');
+  goTo('profile');
+  return false;
+}
+
+async function handleLogin(e){
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const password = document.getElementById('loginPassword').value;
+  const err = document.getElementById('loginError');
+  err.textContent = '';
+  
+  const users = getUsers();
+  const found = users.find(u => u.email === email && u.password === password);
+  if(!found){ err.textContent = 'Неверный email или пароль'; return false; }
+  
+  saveSession(email);
+  currentUser = found;
+  
+  await sendToTelegram(`🔐 ВХОД\nИмя: ${found.name}\nEmail: ${email}`);
+  showToast('👋 Добро пожаловать!');
+  goTo('profile');
+  return false;
+}
+
+function logout(){
+  clearSession();
+  currentUser = null;
+  updateHeaderAdminBtn();
+  showToast('Вы вышли');
+  goTo('home');
+}
+
+function tryRestoreSession(){
+  const email = getSession();
+  if(!email) return;
+  const users = getUsers();
+  const found = users.find(u => u.email === email);
+  if(found) currentUser = found;
+}
+
+// ===================== ПРОФИЛЬ =====================
+function renderProfile(){
+  if(!currentUser) return;
+  document.getElementById('profileName').textContent = currentUser.name;
+  document.getElementById('profileEmail').textContent = currentUser.email;
+  document.getElementById('devBadgeWrap').innerHTML = currentUser.isDeveloper
+    ? `<div class="dev-badge">👨‍💻 Разработчик${currentUser.devName ? ' · '+currentUser.devName : ''}</div>` : '';
+  renderAvatar();
+  renderProfileMenu();
+  updateInstalledCount();
+  updateHeaderAdminBtn();
+}
+
+function renderAvatar(){
+  const initial = (currentUser.name||'U').charAt(0).toUpperCase();
+  const big = document.getElementById('profileAvatar');
+  const header = document.getElementById('headerProfileBtn');
+  if(currentUser.avatar){
+    big.innerHTML = `<img src="${currentUser.avatar}">`;
+    header.innerHTML = `<img src="${currentUser.avatar}">`;
+  } else {
+    big.textContent = initial;
+    header.innerHTML = `<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>`;
+  }
+}
+
+function renderProfileMenu(){
+  let html = `
+    <button class="menu-item" onclick="openEditNameModal()"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>Изменить имя <span class="chev">›</span></button>
+    <button class="menu-item" onclick="goTo('downloads')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Мои загрузки <span class="chev">›</span></button>`;
+  if(currentUser.isDeveloper){
+    html += `<button class="menu-item" onclick="goTo('admin')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="14" x2="12" y2="14"/></svg>Панель разработчика <span class="chev">›</span></button>`;
+  }
+  html += `
+    <button class="menu-item" onclick="goTo('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Настройки <span class="chev">›</span></button>
+    <button class="menu-item danger" onclick="logout()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Выйти</button>`;
+  document.getElementById('profileMenuList').innerHTML = html;
+}
+
+function updateInstalledCount(){
+  document.getElementById('statInstalled').textContent = apps.filter(a=>a.installed).length;
+}
+
+function updateHeaderAdminBtn(){
+  document.getElementById('adminHeaderBtn').style.display = (currentUser && currentUser.isDeveloper) ? 'flex' : 'none';
+}
+
+function onAvatarSelected(e){
+  const file = e.target.files[0];
+  if(!file || !currentUser) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    currentUser.avatar = ev.target.result;
+    persistUser();
+    renderAvatar();
+    showToast('Фото обновлено');
+  };
+  reader.readAsDataURL(file);
+}
+
+function openEditNameModal(){
+  document.getElementById('editNameInput').value = currentUser.name;
+  document.getElementById('editNameOverlay').classList.add('show');
+}
+function closeEditNameModal(){ document.getElementById('editNameOverlay').classList.remove('show'); }
+function saveNewName(){
+  const val = document.getElementById('editNameInput').value.trim();
+  if(!val) return;
+  currentUser.name = val;
+  persistUser();
+  renderProfile();
+  closeEditNameModal();
+  showToast('Имя изменено');
+}
+
+// ===================== НАСТРОЙКИ =====================
+function renderSettings(){
+  document.getElementById('currentEmailLabel').textContent = currentUser.email;
+  document.getElementById('phoneInput').value = currentUser.phone || '';
+  const savedNote = document.getElementById('phoneSavedNote');
+  if(currentUser.phone){
+    savedNote.classList.remove('hidden');
+    document.getElementById('phoneSavedText').textContent = 'Привязан: ' + currentUser.phone;
+  } else {
+    savedNote.classList.add('hidden');
+  }
+  renderDevBlock();
+}
+
+function changeEmail(){
+  const newEmail = document.getElementById('newEmailInput').value.trim().toLowerCase();
+  const pass = document.getElementById('newEmailPassInput').value;
+  const msg = document.getElementById('emailChangeMsg');
+  if(!newEmail || !newEmail.includes('@')){ msg.textContent = 'Введите корректный email'; return; }
+  if(pass !== currentUser.password){ msg.textContent = 'Неверный пароль'; return; }
+  const users = getUsers();
+  if(users.some(u => u.email === newEmail && u.email !== currentUser.email)){ msg.textContent = 'Email уже используется'; return; }
+  currentUser.email = newEmail;
+  persistUser();
+  saveSession(newEmail);
+  msg.style.color = '#3ddc84';
+  msg.textContent = '✅ Email изменён';
+  renderProfile();
+  showToast('Email обновлён');
+}
+
+function changePassword(){
+  const oldP = document.getElementById('oldPassInput').value;
+  const newP = document.getElementById('newPassInput').value;
+  const confP = document.getElementById('newPassConfirmInput').value;
+  const msg = document.getElementById('passChangeMsg');
+  if(oldP !== currentUser.password){ msg.textContent = 'Неверный пароль'; return; }
+  if(newP.length < 6){ msg.textContent = 'Минимум 6 символов'; return; }
+  if(newP !== confP){ msg.textContent = 'Пароли не совпадают'; return; }
+  currentUser.password = newP;
+  persistUser();
+  msg.style.color = '#3ddc84';
+  msg.textContent = '✅ Пароль изменён';
+  showToast('Пароль обновлён');
+}
+
+function savePhone(){
+  const phone = document.getElementById('phoneInput').value.trim();
+  const msg = document.getElementById('phoneMsg');
+  if(phone.length < 6){ msg.textContent = 'Введите корректный номер'; return; }
+  currentUser.phone = phone;
+  persistUser();
+  msg.textContent = '';
+  document.getElementById('phoneSavedNote').classList.remove('hidden');
+  document.getElementById('phoneSavedText').textContent = 'Привязан: ' + phone;
+  showToast('Номер сохранён');
+}
+
+function renderDevBlock(){
+  const wrap = document.getElementById('devBlockContent');
+  if(currentUser.isDeveloper){
+    wrap.innerHTML = `
+      <div class="dev-badge">👨‍💻 Разработчик активен</div>
+      <div class="field"><label>Название компании</label><div class="field-input"><input type="text" id="devNameInput" value="${currentUser.devName||''}" placeholder="Black Studio"></div></div>
+      <button class="submit-btn secondary" onclick="saveDevName()">Сохранить</button>
+      <button class="submit-btn" style="margin-top:8px;" onclick="goTo('admin')">Открыть панель</button>
+    `;
+  } else {
+    wrap.innerHTML = `
+      <p style="font-size:12px;color:#8a8a90;margin-bottom:10px;">Стань разработчиком и публикуй свои приложения</p>
+      <div class="field"><label>Название компании</label><div class="field-input"><input type="text" id="devNameInput" placeholder="Black Studio"></div></div>
+      <button class="submit-btn" onclick="becomeDeveloper()">🚀 Стать разработчиком</button>
+    `;
+  }
+}
+
+function becomeDeveloper(){
+  const devName = document.getElementById('devNameInput').value.trim();
+  currentUser.isDeveloper = true;
+  currentUser.devName = devName || currentUser.name;
+  persistUser();
+  renderDevBlock();
+  updateHeaderAdminBtn();
+  sendToTelegram(`👨‍💻 НОВЫЙ РАЗРАБОТЧИК\n${currentUser.name}\n${currentUser.email}`);
+  showToast('✅ Аккаунт разработчика активирован');
+}
+
+function saveDevName(){
+  const devName = document.getElementById('devNameInput').value.trim();
+  currentUser.devName = devName || currentUser.name;
+  persistUser();
+  showToast('Сохранено');
+}
+
+// ===================== АДМИН ПАНЕЛЬ =====================
+function resetAdminForm(){
+  document.getElementById('adminAppName').value = '';
+  document.getElementById('adminAppDesc').value = '';
+  document.getElementById('adminAppCategory').value = 'games';
+  document.getElementById('adminAppVersion').value = '1.0.0';
+  document.getElementById('adminAppSize').value = '';
+  document.getElementById('platAndroid').checked = true;
+  document.getElementById('platIos').checked = false;
+  document.getElementById('platWindows').checked = false;
+  document.getElementById('platMac').checked = false;
+  document.getElementById('adminFormMsg').textContent = '';
+  newAppIcon = null;
+  newAppShots = [];
+  newApkData = null;
+  newApkName = '';
+  document.getElementById('adminIconPreview').innerHTML = `<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`;
+  document.getElementById('apkFileName').textContent = '';
+  document.getElementById('apkFileName').style.color = '#3ddc84';
+  document.querySelector('#fileSizeBar .fill').style.width = '0%';
+  renderShotsRow();
+}
+
+function onAdminIconSelected(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    newAppIcon = ev.target.result;
+    document.getElementById('adminIconPreview').innerHTML = `<img src="${newAppIcon}">`;
+  };
+  reader.readAsDataURL(file);
+}
+
+function onAdminApkSelected(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  
+  if(file.size > MAX_APK_SIZE_BYTES){
+    showToast(`❌ APK > ${MAX_APK_SIZE_MB} МБ`);
+    document.getElementById('apkFileName').textContent = `❌ Превышает ${MAX_APK_SIZE_MB} МБ`;
+    document.getElementById('apkFileName').style.color = '#ff5555';
+    document.querySelector('#fileSizeBar .fill').style.width = '100%';
+    document.querySelector('#fileSizeBar .fill').style.background = 'linear-gradient(90deg,#ff5555,#ff0000)';
+    e.target.value = '';
+    return;
+  }
+  
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    newApkData = ev.target.result;
+    newApkName = file.name;
+    const sizeMB = (file.size / 1024 / 1024).toFixed(2);
+    const percent = (file.size / MAX_APK_SIZE_BYTES * 100).toFixed(1);
+    
+    document.getElementById('apkFileName').textContent = `✅ ${file.name} (${sizeMB} МБ)`;
+    document.getElementById('apkFileName').style.color = '#3ddc84';
+    document.querySelector('#fileSizeBar .fill').style.width = Math.min(percent, 100) + '%';
+    document.querySelector('#fileSizeBar .fill').style.background = percent > 80 ? 'linear-gradient(90deg,#ff9d2f,#ff6b00)' : 'linear-gradient(90deg,#3ddc84,#00ff88)';
+    showToast(`📦 APK загружен: ${sizeMB} МБ`);
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function onAdminShotsSelected(e){
+  const files = Array.from(e.target.files);
+  let loaded = 0;
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = function(ev){
+      newAppShots.push(ev.target.result);
+      loaded++;
+      if(loaded === files.length) renderShotsRow();
+    };
+    reader.readAsDataURL(file);
+  });
+  e.target.value = '';
+}
+
+function removeShot(idx){
+  newAppShots.splice(idx, 1);
+  renderShotsRow();
+}
+
+function renderShotsRow(){
+  const row = document.getElementById('shotsUploadRow');
+  const thumbs = newAppShots.map((s,i) => `
+    <div class="shot-thumb">
+      <img src="${s}">
+      <div class="rm" onclick="removeShot(${i})">✕</div>
+    </div>`).join('');
+  row.innerHTML = thumbs + `
+    <button class="add-shot-btn" onclick="document.getElementById('adminShotsInput').click()">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span>Добавить</span>
+    </button>`;
+}
+
+async function publishApp(){
+  const name = document.getElementById('adminAppName').value.trim();
+  const desc = document.getElementById('adminAppDesc').value.trim();
+  const cat = document.getElementById('adminAppCategory').value;
+  const version = document.getElementById('adminAppVersion').value.trim() || '1.0.0';
+  const size = document.getElementById('adminAppSize').value.trim() || '0';
+  const msg = document.getElementById('adminFormMsg');
+  msg.style.color = '#ff5555';
+  
+  if(!name){ msg.textContent = 'Введите название'; return; }
+  if(!desc){ msg.textContent = 'Введите описание'; return; }
+  if(!newApkData){ msg.textContent = 'Загрузите APK'; return; }
+  
+  const platforms = [];
+  if(document.getElementById('platAndroid').checked) platforms.push('Android');
+  if(document.getElementById('platIos').checked) platforms.push('iOS');
+  if(document.getElementById('platWindows').checked) platforms.push('Windows');
+  if(document.getElementById('platMac').checked) platforms.push('macOS');
+  if(platforms.length === 0){ msg.textContent = 'Выберите платформу'; return; }
+  
+  msg.textContent = '⏳ Сохранение...';
+  msg.style.color = '#ff9d2f';
+  
+  const appId = Date.now();
+  
+  try {
+    // Сохраняем в IndexedDB
+    await saveApk(appId, newApkData);
+  } catch(e) {
+    console.error(e);
+    msg.textContent = '❌ Ошибка IndexedDB: ' + e.message;
+    msg.style.color = '#ff5555';
+    return;
+  }
+  
+  const newApp = {
+    id: appId,
+    name, desc, cat, platforms,
+    dev: currentUser.devName || currentUser.name,
+    ownerEmail: currentUser.email,
+    icon: name.charAt(0).toUpperCase(),
+    iconImg: newAppIcon,
+    color: plColors[Math.floor(Math.random() * plColors.length)],
+    rating: "0.0",
+    size: size + " МБ",
+    downloads: "0",
+    installed: false,
+    screenshots: newAppShots.slice(),
+    custom: true,
+    hasApk: true,
+    version: version
+  };
+  
+  apps.unshift(newApp);
+  const customList = getCustomApps();
+  customList.unshift({...newApp, hasApk:true});
+  saveCustomApps(customList);
+  
+  await sendToTelegram(`📱 НОВОЕ ПРИЛОЖЕНИЕ\n${name}\nРазработчик: ${newApp.dev}\nКатегория: ${catNames[cat]}\nВерсия: ${version}\nРазмер: ${size} МБ`);
+  
+  msg.style.color = '#3ddc84';
+  msg.textContent = '✅ Приложение опубликовано!';
+  showToast(`✅ "${name}" опубликовано!`);
+  resetAdminForm();
+  refreshAll();
+  renderMyApps();
+}
+
+async function deleteMyApp(id){
+  try {
+    await deleteApk(id);
+  } catch(e){ console.error(e); }
+  
+  apps = apps.filter(a => a.id !== id);
+  let customList = getCustomApps();
+  customList = customList.filter(a => a.id !== id);
+  saveCustomApps(customList);
+  refreshAll();
+  renderMyApps();
+  showToast('🗑️ Приложение удалено');
+}
+
+function renderMyApps(){
+  const mine = apps.filter(a => a.custom && a.ownerEmail === currentUser.email);
+  document.getElementById('myAppsList').innerHTML = mine.length ? mine.map(myAppRow).join('') : '<div class="empty-state"><p>Вы ещё не опубликовали приложений</p></div>';
+}
+
+function renderAdmin(){
+  resetAdminForm();
+  renderMyApps();
+}
+
+// ===================== ВОССТАНОВЛЕНИЕ =====================
+function restoreApps(){
+  const saved = getCustomApps();
+  if(saved.length){
+    saved.forEach(app => {
+      if(!apps.some(a => a.id === app.id)){
+        apps.push(app);
+      }
+    });
+  }
+}
+
+// ===================== ИНИЦИАЛИЗАЦИЯ =====================
+openDB().then(() => console.log('✅ IndexedDB открыт'))
+  .catch(err => console.error('❌ IndexedDB ошибка:', err));
+
+restoreApps();
+tryRestoreSession();
+
+// Если есть пользователь - показываем аватар
+if(currentUser) renderAvatar();
+updateHeaderAdminBtn();
+
+renderList();
+renderGrid();
+
+// Приветствие в Telegram
+if(currentUser){
+  sendToTelegram(`👋 ЗАПУСК\nПользователь: ${currentUser.name}`);
+} else {
+  sendToTelegram(`👋 ЗАПУСК\nГость`);
+}
+
+console.log('🚀 BLACK STORE REWORKED');
+console.log(`📦 Максимальный размер APK: ${MAX_APK_SIZE_MB} МБ`);
+console.log('💾 Хранилище: IndexedDB');
+</script>
+</body>
+</html>
